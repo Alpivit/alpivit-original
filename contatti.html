@@ -285,7 +285,7 @@ h5
 				var addy794959dd81bc1bdf5cbcaf04fcf96556 = '&#97;lp&#105;v&#105;tsrl' + '&#64;';
 				addy794959dd81bc1bdf5cbcaf04fcf96556 = addy794959dd81bc1bdf5cbcaf04fcf96556 + 't&#105;sc&#97;l&#105;' + '&#46;' + '&#105;t';
 				var addy_text794959dd81bc1bdf5cbcaf04fcf96556 = '&#97;lp&#105;v&#105;tsrl' + '&#64;' + 't&#105;sc&#97;l&#105;' + '&#46;' + '&#105;t';document.getElementById('cloak794959dd81bc1bdf5cbcaf04fcf96556').innerHTML += '<a ' + path + '\'' + prefix + ':' + addy794959dd81bc1bdf5cbcaf04fcf96556 + '\'>'+addy_text794959dd81bc1bdf5cbcaf04fcf96556+'<\/a>';
-		</script><br /><br /><em class="icons-marker icon-phone"></em>Uffici&nbsp; +39 011 98 09 379 <br /> <em class="icons-marker icon-phone"></em>Pierluigi Carr&egrave;&nbsp; +39 335 80 00 689 <br /> <em class="icons-marker icon-phone"></em>Michele Rosso&nbsp; +39 345 914 4320 <br /> </span></div></div>
+		</script><br /><br /><em class="icons-marker icon-phone"></em>Uffici&nbsp; <a href="#" class="alp-tel" data-t="OTczIDkwIDg5IDExMCA5Mys=" rel="nofollow">Clicca per chiamare</a> <br /> <em class="icons-marker icon-phone"></em>Pierluigi&nbsp; <a href="#" class="alp-tel" data-t="OTg2IDAwIDA4IDUzMyA5Mys=" rel="nofollow">Clicca per chiamare</a> <br /> <em class="icons-marker icon-phone"></em>Michele&nbsp; <a href="#" class="alp-tel" data-t="MDIzNCA0MTkgNTQzIDkzKw==" rel="nofollow">Clicca per chiamare</a> <br /> </span></div></div>
 
 	
 						 </div>
@@ -342,5 +342,24 @@ h5
         
             
     
+<script>
+/* Numeri di telefono protetti dagli scraper: compaiono solo quando una persona clicca. */
+(function () {
+  function decode(t) { return atob(t).split('').reverse().join(''); }
+  var links = document.querySelectorAll('a.alp-tel');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      var num = decode(this.getAttribute('data-t'));
+      var href = 'tel:' + num.replace(/\s/g, '');
+      if (this.getAttribute('href') === '#') {
+        e.preventDefault();
+        this.textContent = num;
+        this.setAttribute('href', href);
+        window.location.href = href;
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
