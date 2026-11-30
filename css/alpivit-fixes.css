@@ -1,0 +1,9 @@
+/* Correzioni al template originale (caricato dopo i CSS del template).
+   1. html/body erano fissati al 100% dell'altezza dello schermo mentre il contenuto era più alto:
+      lo scorrimento si bloccava o tornava in cima (es. pagina Contatti).
+   2. Il footer resta in fondo allo schermo anche nelle pagine con poco contenuto. */
+html, body { height: auto !important; }
+html { min-height: 100%; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > .wrapper { flex: 1 0 auto; }
+body > #footer { flex-shrink: 0; }
